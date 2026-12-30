@@ -63,7 +63,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="p-2 rounded-lg text-(--color-ink) dark:text-white hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+            className="relative p-2 rounded-lg after:absolute after:-inset-1 after:content-[''] text-(--color-ink) dark:text-white hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}

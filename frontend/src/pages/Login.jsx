@@ -154,7 +154,7 @@ function LoginForm({ signup }) {
 
           {/* Error Alert Portal */}
           {errorMsg && (
-            <div className="flex items-start gap-2.5 bg-red-500/10 border border-red-500/20 rounded-xl p-3.5 mb-5 text-xs text-red-700 dark:text-red-400 font-medium">
+            <div role="alert" className="flex items-start gap-2.5 bg-red-500/10 border border-red-500/20 rounded-xl p-3.5 mb-5 text-xs text-red-700 dark:text-red-400 font-medium">
               <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -211,6 +211,7 @@ function LoginForm({ signup }) {
               type="submit"
               variant="primary"
               fullWidth
+              isLoading={isLoggingIn}
               icon={<ArrowRight size={15} />}
               iconPosition="right"
               className="py-3.5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all mt-6"
