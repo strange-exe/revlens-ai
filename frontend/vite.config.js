@@ -3,8 +3,31 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import securityHeaders from './security-headers.js'
 
+// Vite minifies JS and CSS but not index.html, so the built page shipped its comments and indentation. This small
+// minifier runs on the production build only (dev untouched), after Vite has injected the asset tags. It needs no
+// dependency (the HTML minifiers on npm add audit advisories):
+// - <script>, <style>, <pre> and <textarea> bodies stay byte-identical, so the inline theme script keeps its CSP hash
+// - comments go, whitespace between tags goes, and any other whitespace run in text becomes one space
+// Whitespace inside tags (between attributes, in attribute values) is left alone.
+const PROTECTED = /<(script|style|pre|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi
+function minifyHtml(html) {
+  const kept = []
+  return html
+    .replace(PROTECTED, (block) => `<\uE000${kept.push(block) - 1}\uE000>`)
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/>\s+</g, '><')
+    .replace(/(^|>)([^<]+)(?=<|$)/g, (_, gt, text) => gt + text.replace(/\s+/g, ' '))
+    .trim()
+    .replace(/<\uE000(\d+)\uE000>/g, (_, i) => kept[i])
+}
+const minifyIndexHtml = {
+  name: 'revlens-minify-html',
+  apply: 'build',
+  transformIndexHtml: { order: 'post', handler: minifyHtml },
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), securityHeaders()],
+  plugins: [react(), tailwindcss(), minifyIndexHtml, securityHeaders()],
   server: {
     proxy: {
       '/api': {
