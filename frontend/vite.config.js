@@ -46,6 +46,8 @@ export default defineConfig({
         entryFileNames: 'assets/[hash].js',
         chunkFileNames: 'assets/[hash].js',
         assetFileNames: 'assets/[hash][extname]',
+        // Hex hashes: a base64 hash can be all letters ("FXtkbaWD"), which reads like a word to build audits.
+        hashCharacters: 'hex',
         // Oxc minifier (Rolldown 1.0): also drop console.* calls and debugger statements
         minify: { compress: { dropConsole: true, dropDebugger: true } },
       },
